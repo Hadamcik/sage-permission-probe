@@ -2,14 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import {
     type AppGetInfoResult,
     formatSageError, type GrantedCapabilitiesChangeEvent, type GrantedNetworkWhitelistChangeEvent,
-    hasSageBridge, type SageNetworkPermissionTarget,
+    hasSageBridge, type SageNetworkWhitelistEntry,
     type SageRequestedCapabilities, type SageRequestedNetworkWhitelist, type UserBridgeCapability,
 } from '@sage-app/sdk';
 import { PageShell } from '../components/PageShell';
 import { addLog } from '../lib/logStore';
 import {useSageClient} from "../hooks/useSageClient.ts";
 
-function entryKey(e: SageNetworkPermissionTarget) {
+function entryKey(e: SageNetworkWhitelistEntry) {
     return `${e.scheme}://${e.host}`;
 }
 
@@ -119,7 +119,7 @@ export function PermissionsPage() {
         }
     }
 
-    async function requestNetwork(entry: SageNetworkPermissionTarget) {
+    async function requestNetwork(entry: SageNetworkWhitelistEntry) {
         const key = entryKey(entry);
         setRequestingNetwork(key);
 
@@ -211,7 +211,7 @@ export function PermissionsPage() {
             offCaps();
             offNet();
         };
-    }, []);
+    }, [sage.app]);
 
     return (
         <PageShell

@@ -1,22 +1,50 @@
 {
+  "manifestVersion": 0,
+  "sageVersion": {
+    "min": "1.0.0"
+  },
   "name": "Permission Probe",
-  "version": "0.2.0",
+  "version": "0.2.1",
+  "icon": "icon.png",
+  "author": {
+    "name": "Jakub Hadamcik",
+    "avatar": "author-avatar.png"
+  },
+  "donation": {
+    "address": "xch10hwpheqwv4m4dzuqc5hp8se3p0chkrkvmtf8m6d830wfagg9p22sxd82v7"
+  },
   "permissions": {
     "network": {
       "whitelist": {
-        "required": ["https://api.coinset.org"],
-        "optional": ["https://www.coinset.org", "wss://api.coinset.org"]
+        "required": [
+          "wss://google.com"
+        ],
+        "optional": [
+        ]
+      },
+      "whitelistByNetwork": {
+        "mainnet": {
+          "required": [
+            "https://www.coinset.org"
+          ]
+        },
+        "testnet11": {
+          "required": [
+            "https://api.coinset.org"
+          ]
+        }
       }
     },
     "capabilities": {
-      "required": [],
-      "optional": [
+      "required": [
+        "wallet.send_xch",
         "app.get_info",
         "app.get_capabilities",
         "app.request_capability_grant",
-        "app.request_network_whitelist_grant",
-        "persistent_storage",
-        "wallet.send_xch"
+        "app.request_network_whitelist_grant"
+      ],
+      "optional": [
+        "storage.persistent_webview"
       ]
     }
   }
