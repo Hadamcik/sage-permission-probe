@@ -20,6 +20,7 @@
           "wss://google.com"
         ],
         "optional": [
+          "https://youtube.com"
         ]
       },
       "whitelistByNetwork": {
@@ -41,7 +42,8 @@
         "app.get_info",
         "app.get_capabilities",
         "app.request_capability_grant",
-        "app.request_network_whitelist_grant"
+        "app.request_network_whitelist_grant",
+        "environment.get_network"
       ],
       "optional": [
         "storage.persistent_webview"

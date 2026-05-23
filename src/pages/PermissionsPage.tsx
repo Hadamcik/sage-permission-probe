@@ -177,7 +177,7 @@ export function PermissionsPage() {
                     prev
                         ? {
                             ...prev,
-                            capabilities: event.fullGrantedCapabilities,
+                            capabilities: event.full,
                         }
                         : prev,
                 );
@@ -195,7 +195,7 @@ export function PermissionsPage() {
                     prev
                         ? {
                             ...prev,
-                            network: event.fullGrantedNetworkWhitelist.map((e) => ({
+                            network: event.full.map((e) => ({
                                 scheme: e.scheme,
                                 host: e.host,
                                 required: false,

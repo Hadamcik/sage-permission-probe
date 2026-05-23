@@ -1,6 +1,7 @@
 import { formatSageError } from '@sage-app/sdk';
 import { PageShell } from '../components/PageShell';
 import { addLog } from '../lib/logStore';
+import {useSageClient} from "../hooks/useSageClient.ts";
 
 function defaultFormatResult<T>(result: T): string {
     if (
@@ -51,9 +52,36 @@ async function runDirectFetch(url: string): Promise<{
 }
 
 export function NetworkPage() {
+    const sage = useSageClient();
+
     return (
         <PageShell title='Network' subtitle='Direct browser network'>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                    onClick={() => {
+                        void run(
+                            'environment.getNetwork',
+                            async () => {
+                                return await sage.environment.getNetwork();
+                            },
+                            (result) =>
+                                JSON.stringify(
+                                    {
+                                        name: result.name,
+                                        networkId: result.networkId,
+                                        kind: result.kind,
+                                        ticker: result.ticker,
+                                        prefix: result.prefix,
+                                        precision: result.precision,
+                                    },
+                                    null,
+                                    2,
+                                ),
+                        );
+                    }}
+                >
+                    get environment network
+                </button>
                 <button
                     onClick={() => {
                         addLog(`location.href = ${location.href}`, 'info');
