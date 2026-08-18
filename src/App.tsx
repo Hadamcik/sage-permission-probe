@@ -6,6 +6,7 @@ import { WebSocketPage } from './pages/WebSocketPage';
 import {StoragePage} from "./pages/StoragePage.tsx";
 import {WalletPage} from "./pages/WalletPage.tsx";
 import {PermissionsPage} from "./pages/PermissionsPage.tsx";
+import {Chip0002Page} from "./pages/Chip0002Page.tsx";
 import {Suspense} from "react";
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
                 <Route path='/storage' element={<StoragePage />} />
                 <Route path='/wallet' element={<WalletPage />} />
                 <Route path='/permissions' element={<PermissionsPage />} />
+                <Route path='/chip0002' element={<Chip0002Page />} />
             </Routes>
         </Suspense>
     );

@@ -4,7 +4,7 @@
     "min": "1.0.0"
   },
   "name": "Permission Probe",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "icon": "icon.png",
   "author": {
     "name": "Jakub Hadamcik",
@@ -46,7 +46,14 @@
         "environment.get_network"
       ],
       "optional": [
-        "storage.persistent_webview"
+        "storage.persistent_webview",
+        "wallet.get_public_keys",
+        "wallet.filter_unlocked_coins",
+        "wallet.get_asset_coins",
+        "wallet.get_asset_balance",
+        "wallet.sign_coin_spends",
+        "wallet.sign_message",
+        "wallet.send_transaction"
       ]
     }
   }
