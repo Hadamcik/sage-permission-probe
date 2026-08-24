@@ -49,9 +49,9 @@ function panelStyle(): CSSProperties {
         display: 'grid',
         gap: 12,
         padding: 16,
-        border: '1px solid rgba(255,255,255,0.12)',
+        border: '1px solid var(--border)',
         borderRadius: 12,
-        background: 'rgba(255,255,255,0.015)',
+        background: 'var(--panel-soft)',
     };
 }
 
@@ -268,7 +268,7 @@ export function Chip0002Page() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
                         <div>
                             <h2 style={{ margin: 0, fontSize: 19 }}>Capabilities</h2>
-                            <div style={{ color: '#9aa4b2' }}>
+                            <div style={{ color: 'var(--muted)' }}>
                                 Calls remain enabled without grants so authorization failures can be tested.
                             </div>
                         </div>
@@ -404,7 +404,7 @@ export function Chip0002Page() {
                 >
                     <label style={fieldStyle()}><span>Public key</span><input value={messagePublicKey} onChange={(event) => setMessagePublicKey(event.target.value)} placeholder={publicKeys[0] ?? 'Fetch public keys or paste one'} /></label>
                     <label style={fieldStyle()}><span>Message (plain text or hex)</span><textarea rows={4} value={message} onChange={(event) => setMessage(event.target.value)} /></label>
-                    <div style={{ color: '#9aa4b2' }}>Approve for success, reject to exercise the approval-denied path.</div>
+                    <div style={{ color: 'var(--muted)' }}>Approve for success, reject to exercise the approval-denied path.</div>
                     <div style={buttonsStyle()}>
                         <button onClick={() => void runProbe('wallet.signMessage', () => sage.wallet.signMessage({ publicKey: messagePublicKey, message }))}>custom message</button>
                         <button onClick={() => void runProbe('wallet.signMessage', () => sage.wallet.signMessage({ publicKey: messagePublicKey, message: 'Permission Probe UTF-8 ✓' }))}>UTF-8</button>
@@ -423,7 +423,7 @@ export function Chip0002Page() {
                 >
                     <label style={fieldStyle()}><span>Coin spends JSON array</span><textarea rows={16} value={coinSpendsText} onChange={(event) => setCoinSpendsText(event.target.value)} /></label>
                     <label style={{ ...fieldStyle(), justifyContent: 'start' }}><span>Partial sign</span><input type='checkbox' checked={partialSign} onChange={(event) => setPartialSign(event.target.checked)} /></label>
-                    <div style={{ color: '#9aa4b2' }}>A successful signature automatically fills the broadcast bundle below. Reject the approval dialog to test denial.</div>
+                    <div style={{ color: 'var(--muted)' }}>A successful signature automatically fills the broadcast bundle below. Reject the approval dialog to test denial.</div>
                     <div style={buttonsStyle()}>
                         <button onClick={() => void runProbe('wallet.signCoinSpends', () => signCoinSpendsForProbe())}>custom spends</button>
                         <button onClick={() => void runProbe('wallet.signCoinSpends', () => signCoinSpendsForProbe(false))}>force full sign</button>

@@ -13,29 +13,18 @@ export function LogPanel() {
     }, []);
 
     return (
-        <div
-            style={{
-                background: '#0b0e13',
-                border: '1px solid #242b38',
-                borderRadius: 12,
-                padding: 14,
-                minHeight: 240,
-                overflow: 'auto',
-                whiteSpace: 'pre-wrap',
-                wordBreak: 'break-word',
-                fontFamily:
-                    'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
-            }}
-        >
-            <div style={{ marginBottom: 12 }}>
+        <div className='log-panel'>
+            <div className='log-panel__toolbar'>
+                <span className='log-panel__status'><span aria-hidden='true' /> Listening</span>
                 <button onClick={clearLogs}>Clear log</button>
             </div>
 
             {entries.length === 0 ? (
-                <div style={{ color: '#9aa4b2' }}>No logs yet.</div>
+                <div className='log-panel__empty'>Run a probe to see its output here.</div>
             ) : (
                 entries.map((entry) => (
                     <div
+                        className='log-panel__entry'
                         key={entry.id}
                         style={{
                             color:
@@ -43,7 +32,7 @@ export function LogPanel() {
                                     ? '#73e2a7'
                                     : entry.kind === 'fail'
                                         ? '#ff8f8f'
-                                        : '#e8ecf1',
+                                        : '#f7f4e9',
                         }}
                     >
                         [{formatTime(entry.ts)}] {entry.message}

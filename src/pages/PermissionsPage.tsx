@@ -18,7 +18,7 @@ function sectionStyle(): React.CSSProperties {
         display: 'grid',
         gap: 8,
         padding: 12,
-        border: '1px solid rgba(255,255,255,0.12)',
+        border: '1px solid var(--border)',
         borderRadius: 10,
     };
 }

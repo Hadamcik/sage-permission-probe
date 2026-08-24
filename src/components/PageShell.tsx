@@ -1,6 +1,18 @@
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { LogPanel } from './LogPanel';
+import { ThemeSwitcher } from './ThemeSwitcher';
 import type { ReactNode } from 'react';
+
+const navItems = [
+    ['/', 'Home'],
+    ['/bridge', 'Bridge'],
+    ['/network', 'Network'],
+    ['/websocket', 'WebSocket'],
+    ['/storage', 'Storage'],
+    ['/wallet', 'Wallet'],
+    ['/permissions', 'Permissions'],
+    ['/chip0002', 'CHIP-0002'],
+] as const;
 
 export function PageShell(props: {
     title: string;
@@ -8,46 +20,52 @@ export function PageShell(props: {
     children: ReactNode;
 }) {
     return (
-        <div
-            style={{
-                margin: '0 auto',
-                maxWidth: 1100,
-                padding: 24,
-                color: '#e8ecf1',
-            }}
-        >
-            <div
-                style={{
-                    background: '#171a21',
-                    border: '1px solid #2a2f3a',
-                    borderRadius: 16,
-                    padding: 20,
-                    boxShadow: '0 8px 24px rgba(0,0,0,0.25)',
-                }}
-            >
-                <h1 style={{ margin: '0 0 8px', fontSize: 28 }}>{props.title}</h1>
-                {props.subtitle ? (
-                    <div style={{ color: '#9aa4b2', marginBottom: 20 }}>
-                        {props.subtitle}
-                    </div>
-                ) : null}
+        <div className='app-frame'>
+            <header className='app-header'>
+                <NavLink className='app-header__brand' to='/'>
+                    <img src='/icon.png' alt='' aria-hidden='true' />
+                    <span>Permission Probe</span>
+                </NavLink>
+                <span className='app-header__divider' aria-hidden='true'>|</span>
+                <a className='app-header__author' href='https://fancybudgie.com' target='_blank' rel='noreferrer' aria-label='by Fancy Budgie'>
+                    <span>by Fancy Budgie</span><img src='/author-avatar.png' alt='' aria-hidden='true' />
+                </a>
+                <ThemeSwitcher />
+            </header>
 
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
-                    <Link to='/'><button>Home</button></Link>
-                    <Link to='/bridge'><button>Bridge</button></Link>
-                    <Link to='/network'><button>Network</button></Link>
-                    <Link to='/websocket'><button>WebSocket</button></Link>
-                    <Link to='/storage'><button>Storage</button></Link>
-                    <Link to='/wallet'><button>Wallet</button></Link>
-                    <Link to='/permissions'><button>Permissions</button></Link>
-                    <Link to='/chip0002'><button>CHIP-0002</button></Link>
+            <nav className='probe-nav' aria-label='Probe sections'>
+                {navItems.map(([to, label]) => (
+                    <NavLink
+                        key={to}
+                        to={to}
+                        end={to === '/'}
+                        className={({ isActive }) => isActive ? 'probe-nav__link is-active' : 'probe-nav__link'}
+                    >
+                        {label}
+                    </NavLink>
+                ))}
+            </nav>
+
+            <main className='app-main'>
+                <div className='page-heading'>
+                    <div>
+                        <p className='eyebrow'>Sage test surface</p>
+                        <h1>{props.title}</h1>
+                    </div>
+                    {props.subtitle ? <p className='page-heading__subtitle'>{props.subtitle}</p> : null}
                 </div>
 
-                <div style={{ marginBottom: 24 }}>{props.children}</div>
+                <section className='probe-surface'>{props.children}</section>
 
-                <h2 style={{ fontSize: 16, marginBottom: 10 }}>Log</h2>
-                <LogPanel />
-            </div>
+                <section className='log-section' aria-labelledby='activity-log-heading'>
+                    <div className='section-heading'>
+                        <h2 id='activity-log-heading'>Activity log</h2>
+                        <span>Live runtime output</span>
+                    </div>
+                    <LogPanel />
+                </section>
+            </main>
+
         </div>
     );
 }
