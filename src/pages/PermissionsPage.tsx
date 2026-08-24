@@ -4,7 +4,7 @@ import {
     formatSageError, type GrantedCapabilitiesChangeEvent, type GrantedNetworkWhitelistChangeEvent,
     hasSageBridge, type SageNetworkWhitelistEntry,
     type SageRequestedCapabilities, type SageRequestedNetworkWhitelist, type UserBridgeCapability,
-} from '@sage-app/sdk';
+} from 'sage-app-sdk';
 import { PageShell } from '../components/PageShell';
 import { addLog } from '../lib/logStore';
 import {useSageClient} from "../hooks/useSageClient.ts";

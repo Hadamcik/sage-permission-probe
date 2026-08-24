@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
     formatSageError,
     hasSageBridge, type WalletSendXchParams,
-} from '@sage-app/sdk';
+} from 'sage-app-sdk';
 import { PageShell } from '../components/PageShell';
 import { addLog } from '../lib/logStore';
 import {useSageClient} from "../hooks/useSageClient.ts";

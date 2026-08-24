@@ -1,4 +1,4 @@
-import { getSageClient, hasSageBridge } from '@sage-app/sdk';
+import { getSageClient, hasSageBridge } from 'sage-app-sdk';
 
 type Sage = Awaited<ReturnType<typeof getSageClient>>;
 

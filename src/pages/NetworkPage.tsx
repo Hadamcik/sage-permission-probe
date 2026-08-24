@@ -1,4 +1,4 @@
-import { formatSageError } from '@sage-app/sdk';
+import { formatSageError } from 'sage-app-sdk';
 import { PageShell } from '../components/PageShell';
 import { addLog } from '../lib/logStore';
 import {useSageClient} from "../hooks/useSageClient.ts";

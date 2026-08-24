@@ -4,7 +4,7 @@ export function HomePage() {
     return (
         <PageShell
             title='Permission Probe'
-            subtitle='React/Vite Sage test app using @sage-app/sdk'
+            subtitle='React/Vite Sage test app using sage-app-sdk'
         >
             <div style={{ display: 'grid', gap: 12 }}>
                 <div>

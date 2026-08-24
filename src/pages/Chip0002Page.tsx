@@ -7,7 +7,7 @@ import {
     type WalletGetAssetCoinsParams,
     type WalletSendTransactionSpendBundle,
     type WalletSignCoinSpend,
-} from '@sage-app/sdk';
+} from 'sage-app-sdk';
 import { PageShell } from '../components/PageShell';
 import { useSageClient } from '../hooks/useSageClient';
 import { addLog } from '../lib/logStore';
