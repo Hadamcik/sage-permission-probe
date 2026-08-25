@@ -1,6 +1,9 @@
 import { NavLink } from 'react-router-dom';
+import { formatSageError } from 'sage-app-sdk';
 import { LogPanel } from './LogPanel';
 import { ThemeSwitcher } from './ThemeSwitcher';
+import { addLog } from '../lib/logStore';
+import { openExternalUrl } from '../lib/openExternalUrl';
 import type { ReactNode } from 'react';
 
 const navItems = [
@@ -19,6 +22,15 @@ export function PageShell(props: {
     subtitle?: string;
     children: ReactNode;
 }) {
+    async function openFancyBudgie() {
+        try {
+            const result = await openExternalUrl('https://fancybudgie.com');
+            addLog(`environment.openExternalUrl: SUCCESS ${JSON.stringify(result)}`, 'ok');
+        } catch (error) {
+            addLog(`environment.openExternalUrl: FAIL ${formatSageError(error)}`, 'fail');
+        }
+    }
+
     return (
         <div className='app-frame'>
             <header className='app-header'>
@@ -27,7 +39,15 @@ export function PageShell(props: {
                     <span>Permission Probe</span>
                 </NavLink>
                 <span className='app-header__divider' aria-hidden='true'>|</span>
-                <a className='app-header__author' href='https://fancybudgie.com' target='_blank' rel='noreferrer' aria-label='by Fancy Budgie'>
+                <a
+                    className='app-header__author'
+                    href='https://fancybudgie.com'
+                    aria-label='Open Fancy Budgie in your browser'
+                    onClick={(event) => {
+                        event.preventDefault();
+                        void openFancyBudgie();
+                    }}
+                >
                     <span>by Fancy Budgie</span><img src='/author-avatar.png' alt='' aria-hidden='true' />
                 </a>
                 <ThemeSwitcher />
