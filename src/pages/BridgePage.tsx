@@ -2,6 +2,7 @@ import { formatSageError } from 'sage-app-sdk';
 import { PageShell } from '../components/PageShell';
 import { addLog } from '../lib/logStore';
 import {useSageClient} from "../hooks/useSageClient.ts";
+import { openExternalUrl } from '../lib/openExternalUrl';
 
 async function run(name: string, fn: () => Promise<unknown>) {
     try {
@@ -48,6 +49,16 @@ export function BridgePage() {
                     }}
                 >
                     getCapabilities()
+                </button>
+
+                <button
+                    onClick={() => {
+                        void run('environment.openExternalUrl', async () => {
+                            return await openExternalUrl('https://fancybudgie.com');
+                        });
+                    }}
+                >
+                    open Fancy Budgie in browser
                 </button>
             </div>
         </PageShell>

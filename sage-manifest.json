@@ -43,7 +43,8 @@
         "app.get_capabilities",
         "app.request_capability_grant",
         "app.request_network_whitelist_grant",
-        "environment.get_network"
+        "environment.get_network",
+        "environment.open_external_url"
       ],
       "optional": [
         "storage.persistent_webview",
